@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">  
+<head>  
+<meta charset="utf-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1">  
+<title>Brainrot Secret Shop</title>  
+
+<style>  
+body{
+  font-family: Arial;
+  background:#0f1724;
+  color:#fff;
+  padding:20px;
+  margin:0;
+}
+h1{
+  text-align:center;
+  color:#7c3aed;
+}
+.box{
+  background:#1b2640;
+  padding:15px;
+  border-radius:10px;
+  margin-top:15px;
+}
+select,input,button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border-radius:8px;
+  border:0;
+  font-size:16px;
+}
+button{
+  background:#7c3aed;
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover{
+  background:#6a2ed8;
+}
+.produto-img{
+  width:100%;
+  border-radius:10px;
+  margin-top:10px;
+}
+
+/* CAIXA DOBRÁVEL */
+#caixaPix{
+  background:#0d1a33;
+  padding:10px;
+  border-radius:10px;
+  margin-top:10px;
+  display:none;
+}
+
+.opcaoPix{
+  background:#162447;
+  padding:12px;
+  border-radius:8px;
+  margin-top:10px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.opcaoPix:hover{
+  background:#1e2f66;
+}
+
+#qrPix{
+  display:none;
+  width:250px;
+  margin:15px auto;
+}
+
+#chavePixBox{
+  display:none;
+  text-align:center;
+  padding:10px;
+  margin-top:10px;
+  background:#0b1733;
+  border-radius:8px;
+  font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🧠 loja de steal a brainrot </h1>
+
+<div class="box">
+
+  <h2>Escolha seu Brainrot</h2>
+  <img src="https://i.imgur.com/BY2r4Pw.png" class="produto-img">
+
+  <label>Brainrot:</label>
+  <select id="brainrot">
+    <option value="Brainrot Secret - R$25">Brainrot Secret — R$25</option>
+    <option value="Brainrot Speed - R$15">Brainrot Speed — R$15</option>
+    <option value="Brainrot Rare - R$10">Brainrot Rare — R$10</option>
+  </select>
+
+  <label>Forma de pagamento:</label>
+  <select id="pagamento">
+    <option value="PIX">PIX</option>
+    <option value="Cartão">Cartão</option>
+  </select>
+
+  <!-- BOTÃO DE ABRIR E FECHAR A CAIXA PIX -->
+  <button onclick="togglePixBox()">🔽 Mostrar opções PIX</button>
+
+  <!-- CAIXA DOBRÁVEL PIX -->
+  <div id="caixaPix">
+
+    <div class="opcaoPix" onclick="mostrarChavePix()">
+      🔑 PIX Copiar e Colar
+    </div>
+
+    <div id="chavePixBox">
+      Chave PIX: <b id="chavePix">78092027</b>
+      <button onclick="copiarPix()">Copiar chave PIX</button>
+      <p id="copiadoMsg" style="color:#4ade80; display:none;">✔ Chave copiada!</p>
+    </div>
+
+    <div class="opcaoPix" onclick="mostrarQR()">
+      🟪 Mostrar QR Code
+    </div>
+
+    <img id="qrPix" src="https://i.imgur.com/NmH7hSt.png">
+
+    <button onclick="togglePixBox()">🔼 Fechar opções PIX</button>
+  </div>
+
+  <label>Seu usuário no jogo:</label>
+  <input id="user" placeholder="Digite seu nickname...">
+
+  <button onclick="confirmar()">Confirmar Pedido</button>
+</div>
+
+<script>
+function togglePixBox(){
+  let box = document.getElementById("caixaPix");
+  box.style.display = box.style.display === "none" ? "block" : "none";
+}
+
+function mostrarChavePix(){
+  document.getElementById("qrPix").style.display = "none";
+  document.getElementById("chavePixBox").style.display = "block";
+}
+
+function mostrarQR(){
+  document.getElementById("chavePixBox").style.display = "none";
+  document.getElementById("qrPix").style.display = "block";
+}
+
+function copiarPix(){
+  const chave = document.getElementById("chavePix").innerText;
+
+  navigator.clipboard.writeText(chave).then(() => {
+    document.getElementById("copiadoMsg").style.display = "block";
+
+    setTimeout(() => {
+      document.getElementById("copiadoMsg").style.display = "none";
+    }, 2000);
+  });
+}
+
+function confirmar(){
+  const b = document.getElementById('brainrot').value;
+  const p = document.getElementById('pagamento').value;
+  const u = document.getElementById('user').value;
+
+  if(!u){ 
+    alert('Digite seu usuário no jogo!');
+    return;
+  }
+
+  const mensagem =
+    "🧾 NOVO PEDIDO\n\n" +
+    "Brainrot: " + b + "\n" +
+    "Pagamento: " + p + "\n" +
+    "Usuário: " + u;
+
+  const numero = "5532998651047";
+
+  window.open(`https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`);
+}
+</script>
+
+</body>
+</html>
